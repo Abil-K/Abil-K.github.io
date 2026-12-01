@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino lab series</title>
+<meta name="description" content="Ten Arduino Uno experiments: LEDs, buttons, PWM, sensors and servos, simulated in Tinkercad and built on real hardware.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%230b7a75' stroke-width='4'%3E%3Cpath d='M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="var(--z)" stroke-width="3.5"><path d="M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8"/><circle cx="16" cy="16" r="3.5" fill="var(--x)" stroke="none"/></svg>
+      Kosherbayev Abilseiit
+    </a>
+    <nav aria-label="Sections">
+      <a href="#exp1">LEDs</a>
+      <a href="#exp4">Sensors</a>
+      <a href="#exp8">Servos</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <p class="crumb"><a href="../index.html#projects">All projects</a></p>
+  <section class="phero">
+    <p class="meta" style="color:var(--muted);margin-bottom:10px">September 2026, team of three, Introduction to Robotics and Mechatronics at KBTU</p>
+    <h1>Arduino lab series: ten experiments</h1>
+    <p>Ten experiments with the Arduino Uno, from digital output to a two-sensor motion follower. For each one we built and ran the circuit in Tinkercad, then assembled it on a real board and breadboard.</p>
+    <p class="note" style="margin-top:14px">Team: Baltabay Zhan, Dinmukhammed Baizakov, Kosherbayev Abilseiit. Lab sessions 25–28 September 2026.</p>
+  </section>
+</div>
+<section class="sec wrap" aria-label="Experiments" style="padding-top:8px">
+<div class="labs">
+  <article class="lab" id="exp1">
+    <a href="../assets/img/lab01-photo.jpg"><img src="../assets/img/lab01-photo.jpg" loading="lazy" alt="Real assembly of experiment 1: LED blinking on an Arduino Uno"></a>
+    <div>
+      <p class="meta" style="color:var(--muted);margin:0 0 4px">Experiment 1</p>
+      <h3>LED blinking</h3>
+      <p>The built-in LED on pin 13 blinks one second on, one second off. On the real board we added an external red LED on the same pin.</p>
+      <p class="pins">Arduino Uno, LED. LED on D13.</p>
+      <details><summary>Show the code</summary><button class="copy" type="button">Copy</button><pre><code>void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}</code></pre></details>
+    </div>
+    <figure class="tc" style="margin:0"><img src="../assets/img/lab01-tinkercad.jpg" loading="lazy" alt="Tinkercad circuit for experiment 1"><figcaption class="note" style="padding-top:6px">Tinkercad simulation</figcaption></figure>
+  </article>
+  <article class="lab" id="exp2">
+    <a href="../assets/img/lab02-photo.jpg"><img src="../assets/img/lab02-photo.jpg" loading="lazy" alt="Real assembly of experiment 2: LED by button on an Arduino Uno"></a>
+    <div>
+      <p class="meta" style="color:var(--muted);margin:0 0 4px">Experiment 2</p>
+      <h3>LED by button</h3>
+      <p>A pushbutton with a 10 kΩ pull-down resistor switches the LED: pressed is on, released is off.</p>
+      <p class="pins">Pushbutton, 10 kΩ resistor. Button on D2, LED on D13.</p>
+      <details><summary>Show the code</summary><button class="copy" type="button">Copy</button><pre><code>const int buttonPin = 2;
+const int ledPin = 13;
+int buttonState = 0;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  pinMode(buttonPin, INPUT);
+}
+
+void loop() {
+  buttonState = digitalRead(buttonPin);
+  if (buttonState == HIGH) {
+    digitalWrite(ledPin, HIGH);
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+}</code></pre></details>
+    </div>
+    <figure class="tc" style="margin:0"><img src="../assets/img/lab02-tinkercad.jpg" loading="lazy" alt="Tinkercad circuit for experiment 2"><figcaption class="note" style="padding-top:6px">Tinkercad simulation</figcaption></figure>
+  </article>
+  <article class="lab" id="exp3">
+    <a href="../assets/img/lab03-photo.jpg"><img src="../assets/img/lab03-photo.jpg" loading="lazy" alt="Real assembly of experiment 3: Analog in, PWM out, serial on an Arduino Uno"></a>
+    <div>
+      <p class="meta" style="color:var(--muted);margin:0 0 4px">Experiment 3</p>
+      <h3>Analog in, PWM out, serial</h3>
+      <p>A potentiometer sets LED brightness. The 0–1023 reading is mapped to 0–255 PWM and printed to the Serial Monitor.</p>
+      <p class="pins">10 kΩ potentiometer, LED, 220 Ω resistor. Pot on A0, LED on D9 (PWM).</p>
+      <details><summary>Show the code</summary><button class="copy" type="button">Copy</button><pre><code>const int analogInPin = A0;
+const int analogOutPin = 9;
+int sensorValue = 0;
+int outputValue = 0;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  sensorValue = analogRead(analogInPin);
+  outputValue = map(sensorValue, 0, 1023, 0, 255);
+  analogWrite(analogOutPin, outputValue);
+  Serial.print(&quot;sensor = &quot;);
+  Serial.print(sensorValue);
+  Serial.print(&quot;\t output = &quot;);
+  Serial.println(outputValue);
+  delay(2);
+}</code></pre></details>
+    </div>
+    <figure class="tc" style="margin:0"><img src="../assets/img/lab03-tinkercad.jpg" loading="lazy" alt="Tinkercad circuit for experiment 3"><figcaption class="note" style="padding-top:6px">Tinkercad simulation</figcaption></figure>
+  </article>
+  <article class="lab" id="exp4">
+    <a href="../assets/img/lab04-photo.jpg"><img src="../assets/img/lab04-photo.jpg" loading="lazy" alt="Real assembly of experiment 4: Ultrasonic distance meter on an Arduino Uno"></a>
+    <div>
+      <p class="meta" style="color:var(--muted);margin:0 0 4px">Experiment 4</p>
+      <h3>Ultrasonic distance meter</h3>
+      <p>An HC-SR04 measures distance; zero to three LEDs light up as an object comes closer.</p>
+      <p class="pins">HC-SR04, 3 LEDs, 3 × 220 Ω. TRIG D7, ECHO D6, LEDs D2–D4.</p>
+      <details><summary>Show the code</summary><button class="copy" type="button">Copy</button><pre><code>int distanceThreshold = 350;
+int cm = 0;
+int inches = 0;
+
+long readUltrasonicDistance(int triggerPin, int echoPin)
+{
+  pinMode(triggerPin, OUTPUT);
+  digitalWrite(triggerPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(triggerPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(triggerPin, LOW);
+  pinMode(echoPin, INPUT);
+  return pulseIn(echoPin, HIGH);
+}
+
+void setup()
+{
+  Serial.begin(9600);
+  pinMode(2, OUTPUT);
+  pinMode(3, OUTPUT);
+  pinMode(4, OUTPUT);
+}
+
+void loop()
+{
+  cm = 0.01723 * readUltrasonicDistance(7, 6);
+  inches = cm / 2.54;
+  Serial.print(cm);
+  Serial.print(&quot; cm, &quot;);
+  Serial.print(inches);
+  Serial.println(&quot; in&quot;);
+  if (cm &gt; distanceThreshold)
+  {
+    digitalWrite(2, LOW);
+    digitalWrite(3, LOW);
+    digitalWrite(4, LOW);
+  }
+  else if (cm &gt; distanceThreshold - 100)
+  {
+    digitalWrite(2, HIGH);
+    digitalWrite(3, LOW);
+    digitalWrite(4, LOW);
+  }
+  else if (cm &gt; distanceThreshold - 250)
+  {
+    digitalWrite(2, HIGH);
+    digitalWrite(3, HIGH);
+    digitalWrite(4, LOW);
+  }
+  else
+  {
+    digitalWrite(2, HIGH);
+    digitalWrite(3, HIGH);
+    digitalWrite(4, HIGH);
+  }
+  delay(100);
+}</code></pre></details>
+    </div>
+    <figure class="tc" style="margin:0"><img src="../assets/img/lab04-tinkercad.jpg" loading="lazy" alt="Tinkercad circuit for experiment 4"><figcaption class="note" style="padding-top:6px">Tinkercad simulation</figcaption></figure>
+  </article>
+  <article class="lab" id="exp5">
+    <a href="../assets/img/lab05-photo.jpg"><img src="../assets/img/lab05-photo.jpg" loading="lazy" alt="Real assembly of experiment 5: Temperature with LED indicator on an Arduino Uno"></a>
+    <div>
+      <p class="meta" style="color:var(--muted);margin:0 0 4px">Experiment 5</p>
+      <h3>Temperature with LED indicator</h3>
+      <p>A TMP36 reading is converted to °C and °F. Blue means cold (below 75 °F), green normal, red hot (87 °F and above).</p>
+      <p class="pins">TMP36, 3 LEDs, 3 × 220 Ω. Sensor on A2, LEDs D2–D4.</p>
+      <details><summary>Show the code</summary><button class="copy" type="button">Copy</button><pre><code>const int hot = 87;
+const int cold = 75;
+
+void setup() {
+  pinMode(A2, INPUT);
+  pinMode(2, OUTPUT);
+  pinMode(3, OUTPUT);
+  pinMode(4, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int sensor = analogRead(A2);
+  float voltage = (sensor / 1024.0) * 5.0;
+  float tempC = (voltage - .5) * 100;
+  float tempF = (tempC * 1.8) + 32;
+  Serial.print(&quot;temp: &quot;);
+  Serial.print(tempF);
+  if (tempF &lt; cold) {
+    digitalWrite(2, HIGH);
+    digitalWrite(3, LOW);
+    digitalWrite(4, LOW);
+    Serial.println(&quot; It&#x27;s Cold.&quot;);
+  }
+  else if (tempF &gt;= hot) {
+    digitalWrite(2, LOW);
+    digitalWrite(3, LOW);
+    digitalWrite(4, HIGH);
+    Serial.println(&quot; It&#x27;s Hot.&quot;);
+  }
+  else {
+    digitalWrite(2, LOW);
+    digitalWrite(3, HIGH);
+    digitalWrite(4, LOW);
+    Serial.println(&quot; It&#x27;s Fine.&quot;);
+  }
+  delay(10);
+}</code></pre></details>
+    </div>
+    <figure class="tc" style="margin:0"><img src="../assets/img/lab05-tinkercad.jpg" loading="lazy" alt="Tinkercad circuit for experiment 5"><figcaption class="note" style="padding-top:6px">Tinkercad simulation</figcaption></figure>
+  </article>
+  <article class="lab" id="exp6">
+    <a href="../assets/img/lab06-photo.jpg"><img src="../assets/img/lab06-photo.jpg" loading="lazy" alt="Real assembly of experiment 6: Sensor calibration on an Arduino Uno"></a>
+    <div>
+      <p class="meta" style="color:var(--muted);margin:0 0 4px">Experiment 6</p>
+      <h3>Sensor calibration</h3>
+      <p>For the first five seconds the program records the light sensor’s minimum and maximum, then maps later readings to that range for LED brightness.</p>
+      <p class="pins">Photoresistor, 10 kΩ, LED, 220 Ω. Sensor on A0, LED on D9.</p>
+      <details><summary>Show the code</summary><button class="copy" type="button">Copy</button><pre><code>const int sensorPin = A0;
+const int ledPin = 9;
+int sensorValue = 0;
+int sensorMin = 1023;
+int sensorMax = 0;
+
+void setup()
+{
+  pinMode(ledPin, OUTPUT);
+  while (millis() &lt; 5000)
+  {
+    sensorValue = analogRead(sensorPin);
+    if (sensorValue &gt; sensorMax)
+    sensorMax = sensorValue;
+    if (sensorValue &lt; sensorMin)
+    sensorMin = sensorValue;
+  }
+}
+
+void loop()
+{
+  sensorValue = analogRead(sensorPin);
+  sensorValue = map(sensorValue, sensorMin, sensorMax, 0, 255);
+  sensorValue = constrain(sensorValue, 0, 255);
+  analogWrite(ledPin, sensorValue);
+  delay(10);
+}</code></pre></details>
+    </div>
+    <figure class="tc" style="margin:0"><img src="../assets/img/lab06-tinkercad.jpg" loading="lazy" alt="Tinkercad circuit for experiment 6"><figcaption class="note" style="padding-top:6px">Tinkercad simulation</figcaption></figure>
+  </article>
+  <article class="lab" id="exp7">
+    <a href="../assets/img/lab07-photo.jpg"><img src="../assets/img/lab07-photo.jpg" loading="lazy" alt="Real assembly of experiment 7: Fading with PWM on an Arduino Uno"></a>
+    <div>
+      <p class="meta" style="color:var(--muted);margin:0 0 4px">Experiment 7</p>
+      <h3>Fading with PWM</h3>
+      <p>Two for loops ramp the PWM value 0→255→0 in steps of 5, so the LED fades in and out.</p>
+      <p class="pins">LED, 220 Ω resistor. LED on D9 (PWM).</p>
+      <details><summary>Show the code</summary><button class="copy" type="button">Copy</button><pre><code>int ledPin = 9;
+
+void setup()
+{
+}
+
+void loop()
+{
+  for (int fadeValue = 0; fadeValue &lt;= 255; fadeValue += 5)
+  {
+    analogWrite(ledPin, fadeValue);
+    delay(30);
+  }
+  for (int fadeValue = 255; fadeValue &gt;= 0; fadeValue -= 5)
+  {
+    analogWrite(ledPin, fadeValue);
+    delay(30);
+  }
+}</code></pre></details>
+    </div>
+    <figure class="tc" style="margin:0"><img src="../assets/img/lab07-tinkercad.jpg" loading="lazy" alt="Tinkercad circuit for experiment 7"><figcaption class="note" style="padding-top:6px">Tinkercad simulation</figcaption></figure>
+  </article>
+  <article class="lab" id="exp8">
+    <a href="../assets/img/lab08-photo.jpg"><img src="../assets/img/lab08-photo.jpg" loading="lazy" alt="Real assembly of experiment 8: Servo controlled by a potentiometer on an Arduino Uno"></a>
+    <div>
+      <p class="meta" style="color:var(--muted);margin:0 0 4px">Experiment 8</p>
+      <h3>Servo controlled by a potentiometer</h3>
+      <p>The potentiometer reading is mapped to 0–180°, and the servo follows the knob.</p>
+      <p class="pins">Micro servo, 10 kΩ potentiometer. Pot on A0, servo on D9.</p>
+      <details><summary>Show the code</summary><button class="copy" type="button">Copy</button><pre><code>#include &lt;Servo.h&gt;
+Servo myservo;
+int potpin = A0;
+int val;
+
+void setup()
+{
+  myservo.attach(9);
+}
+
+void loop()
+{
+  val = analogRead(potpin);
+  val = map(val, 0, 1023, 0, 180);
+  myservo.write(val);
+  delay(15);
+}</code></pre></details>
+    </div>
+    <figure class="tc" style="margin:0"><img src="../assets/img/lab08-tinkercad.jpg" loading="lazy" alt="Tinkercad circuit for experiment 8"><figcaption class="note" style="padding-top:6px">Tinkercad simulation</figcaption></figure>
+  </article>
+  <article class="lab" id="exp9">
+    <a href="../assets/img/lab09-photo.jpg"><img src="../assets/img/lab09-photo.jpg" loading="lazy" alt="Real assembly of experiment 9: Servo sweep 0–180° on an Arduino Uno"></a>
+    <div>
+      <p class="meta" style="color:var(--muted);margin:0 0 4px">Experiment 9</p>
+      <h3>Servo sweep 0–180°</h3>
+      <p>The servo sweeps from 0° to 180° and back in 1° steps, 15 ms apart.</p>
+      <p class="pins">Micro servo. Servo on D9.</p>
+      <details><summary>Show the code</summary><button class="copy" type="button">Copy</button><pre><code>#include &lt;Servo.h&gt;
+Servo myservo;
+int pos = 0;
+
+void setup()
+{
+  myservo.attach(9);
+}
+
+void loop()
+{
+  for (pos = 0; pos &lt;= 180; pos += 1)
+  {
+    myservo.write(pos);
+    delay(15);
+  }
+  for (pos = 180; pos &gt;= 0; pos -= 1)
+  {
+    myservo.write(pos);
+    delay(15);
+  }
+}</code></pre></details>
+    </div>
+    <figure class="tc" style="margin:0"><img src="../assets/img/lab09-tinkercad.jpg" loading="lazy" alt="Tinkercad circuit for experiment 9"><figcaption class="note" style="padding-top:6px">Tinkercad simulation</figcaption></figure>
+  </article>
+  <article class="lab" id="exp10">
+    <a href="../assets/img/lab10-photo.jpg"><img src="../assets/img/lab10-photo.jpg" loading="lazy" alt="Real assembly of experiment 10: Two ultrasonic sensors and a servo on an Arduino Uno"></a>
+    <div>
+      <p class="meta" style="color:var(--muted);margin:0 0 4px">Experiment 10</p>
+      <h3>Two ultrasonic sensors and a servo</h3>
+      <p>A motion follower: when something is within 10 inches, the servo turns 2° at a time toward the closer sensor, limited to 0–160°.</p>
+      <p class="pins">2 × HC-SR04, micro servo. Sensors on D10–D13, servo on D9.</p>
+      <details><summary>Show the code</summary><button class="copy" type="button">Copy</button><pre><code>#include &lt;Servo.h&gt;
+Servo myservo;
+const int echopin1 = 10;
+const int trigpin1 = 11;
+const int echopin2 = 12;
+const int trigpin2 = 13;
+const int servo = 9;
+long Rightduration, Leftduration, Rightinch, Leftinch;
+int threshold = 10;
+int angle = 80;
+
+void setup()
+{
+  myservo.attach(9);
+}
+
+void loop()
+{
+  pinMode(trigpin1, OUTPUT);
+  digitalWrite(trigpin1, LOW);
+  delayMicroseconds(3);
+  digitalWrite(trigpin1, HIGH);
+  delayMicroseconds(5);
+  digitalWrite(trigpin1, LOW);
+  Rightduration = pulseIn(echopin1, HIGH);
+  pinMode(trigpin2, OUTPUT);
+  digitalWrite(trigpin2, LOW);
+  delayMicroseconds(3);
+  digitalWrite(trigpin2, HIGH);
+  delayMicroseconds(5);
+  digitalWrite(trigpin2, LOW);
+  Leftduration = pulseIn(echopin2, HIGH);
+  Rightinch = microsecondsToInches(Rightduration);
+  Leftinch = microsecondsToInches(Leftduration);
+  follow();
+}
+
+long microsecondsToInches(long microseconds)
+{
+  return microseconds / 74 / 2;
+}
+
+void follow()
+{
+  if (Leftinch &lt;= threshold || Rightinch &lt;= threshold)
+  {
+    if (Leftinch + 2 &lt; Rightinch)
+    {
+      angle = angle - 2;
+    }
+    if (Rightinch + 2 &lt; Leftinch)
+    {
+      angle = angle + 2;
+    }
+  }
+  if (angle &gt; 160)
+  {
+    angle = 160;
+  }
+  if (angle &lt; 0)
+  {
+    angle = 0;
+  }
+  myservo.write(angle);
+}</code></pre></details>
+    </div>
+    <figure class="tc" style="margin:0"><img src="../assets/img/lab10-tinkercad.jpg" loading="lazy" alt="Tinkercad circuit for experiment 10"><figcaption class="note" style="padding-top:6px">Tinkercad simulation</figcaption></figure>
+  </article>
+</div>
+</section>
+<section class="sec wrap" aria-labelledby="lh">
+  <h2 class="t" id="lh">What these labs covered</h2>
+  <div class="prose">
+    <p>Digital output and input with <code>pinMode</code>, <code>digitalWrite</code> and <code>digitalRead</code>; analog input with <code>analogRead</code> and <code>map</code>; PWM with <code>analogWrite</code>; timing an ultrasonic echo with <code>pulseIn</code>; converting a TMP36 voltage to temperature; calibrating a sensor at start-up; and position control of a servo with the Servo library.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Kosherbayev Abilseiit</span>
+    <a href="../index.html">Back to all projects</a>
+  </div>
+</footer>
+<script>
+{ document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const code = b.parentElement.querySelector('code').textContent;
+    try { await navigator.clipboard.writeText(code); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Select and copy'; }
+    setTimeout(() => b.textContent = 'Copy', 1800);
+})); }
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour-sorting conveyor</title>
+<meta name="description" content="Team project: a 3D-printed conveyor that sorts cubes by colour with a Raspberry Pi, a colour sensor and two servo flaps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%230b7a75' stroke-width='4'%3E%3Cpath d='M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="var(--z)" stroke-width="3.5"><path d="M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8"/><circle cx="16" cy="16" r="3.5" fill="var(--x)" stroke="none"/></svg>
+      Kosherbayev Abilseiit
+    </a>
+    <nav aria-label="Sections">
+      <a href="#sim">Animation</a>
+      <a href="#how">How it works</a>
+      <a href="#design">Design</a>
+      <a href="#parts">Parts</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <p class="crumb"><a href="../index.html#projects">All projects</a></p>
+  <section class="phero">
+    <p class="meta" style="color:var(--muted);margin-bottom:10px">2026, team of three, in progress</p>
+    <h1>Colour-sorting conveyor</h1>
+    <p>A conveyor that reads the colour of each cube and sends it to one of three boxes: green to the left, blue to the right, red straight on to the end. We designed it in Fusion&nbsp;360 and 3D-printed the frame and link belt.</p>
+    <div class="btns"><span class="status" style="align-self:center">In progress: frame assembled, electronics next</span></div>
+  </section>
+</div>
+<section class="wrap" id="sim" aria-label="Animation of the planned sorting">
+  <div class="conv">
+      <div class="cfig"><canvas id="conv" role="img" aria-label="Top view of our conveyor: cubes ride a red link belt past a colour sensor; servo flap 1 pushes green cubes into the green box, servo flap 2 pushes blue cubes into the blue box, red cubes ride to the end box."></canvas></div>
+      <div class="side">
+        <h3>Raspberry Pi log</h3>
+        <ol class="console" id="conv-log" aria-live="off"></ol>
+        <div class="feed" aria-label="Put a cube on the belt">
+          <button data-cube="R"><i style="background:#d8382e"></i>Red</button>
+          <button data-cube="G"><i style="background:#2f9e4e"></i>Green</button>
+          <button data-cube="B"><i style="background:#2563d9"></i>Blue</button>
+        </div>
+        <button class="wide" id="conv-auto">Pause auto feed</button>
+      </div>
+    </div>
+  <p class="note" style="margin-top:10px">This animation shows how the conveyor will sort once the electronics are in. Use the buttons to put cubes on the belt.</p>
+</section>
+
+<div class="shot" style="margin-top:clamp(40px,6vw,72px)">
+  <div class="wrap"><img src="../assets/img/conveyor-cad.jpg" width="966" height="635" alt="Fusion 360 model of the conveyor: black 3D-printed frame in sections, red link belt, end plates with the team logo and a motor mount at the far end"></div>
+</div>
+
+<section class="sec wrap" id="how" aria-labelledby="hh">
+  <h2 class="t" id="hh">How it works</h2>
+  <ol class="checks">
+    <li><b>Feed.</b> A DC gear motor runs the belt; a cube is placed at the start.</li>
+    <li><b>Detect.</b> An object sensor notices the cube and the colour sensor reads it.</li>
+    <li><b>Decide.</b> The cube has left the sensor before it reaches the flaps, so the Raspberry Pi stores each colour in a queue, in order.</li>
+    <li><b>Push.</b> Servo flap 1 swings out for green, servo flap 2 for blue. Red passes both.</li>
+    <li><b>Collect.</b> Each cube lands in its box.</li>
+  </ol>
+</section>
+
+<section class="sec wrap" id="design" aria-labelledby="dh">
+  <h2 class="t" id="dh">Design decisions</h2>
+  <div class="prose">
+    <p>The first Fusion&nbsp;360 model had a NEMA&nbsp;17 stepper at the drive end. We switched to a DC gear motor with a driver: it is simpler to control and has enough torque for a constant-speed belt.</p>
+    <p>Two servo flaps replaced a single sorting arm, so each flap has one job and one colour.</p>
+    <p>The frame is printed in sections joined by printed brackets. Each part fits the printer bed, and a broken section can be reprinted on its own. Parts were printed on a Bambu Lab X1-Carbon with AMS.</p>
+  </div>
+</section>
+
+<section class="sec wrap" id="parts" aria-labelledby="ph2">
+  <h2 class="t" id="ph2">Parts</h2>
+  <table class="stack">
+    <thead><tr><th>Part</th><th>Job</th></tr></thead>
+    <tbody>
+      <tr><td>Raspberry Pi</td><td>Reads the sensors, runs the motor and both servos</td></tr>
+      <tr><td>DC gear motor and driver</td><td>Drives the belt</td></tr>
+      <tr><td>Colour sensor</td><td>Tells red, green and blue apart</td></tr>
+      <tr><td>Object sensors</td><td>Detect when a cube is in place</td></tr>
+      <tr><td>2 servos with flaps</td><td>Push green left and blue right</td></tr>
+      <tr><td>3D-printed frame, rails, brackets and link belt</td><td>Designed in Fusion 360</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:32px">Next</h3>
+  <p class="prose">Mount the motor, sensors and servo flaps, then write and test the sorting program on the Raspberry Pi.</p>
+  <h3 style="margin-top:32px">Team</h3>
+  <ul class="team"><li><a href="https://zhanads25.github.io/">Baltabay Zhan</a></li><li><a href="https://dima07t.github.io/">Dinmukhammed Baizakov</a></li><li>Kosherbayev Abilseiit</li></ul>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Kosherbayev Abilseiit</span>
+    <a href="../index.html">Back to all projects</a>
+  </div>
+</footer>
+<script src="../assets/conveyor.js"></script>
+</body>
+</html>

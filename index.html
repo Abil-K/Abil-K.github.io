@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosherbayev Abilseiit</title>
+<meta name="description" content="Third-year Robotics and Mechatronics student at KBTU. ROS 2, CAD and mathematical modelling of robots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%230b7a75' stroke-width='4'%3E%3Cpath d='M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="var(--z)" stroke-width="3.5"><path d="M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8"/><circle cx="16" cy="16" r="3.5" fill="var(--x)" stroke="none"/></svg>
+      Kosherbayev Abilseiit
+    </a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#path">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap" aria-labelledby="name">
+  <h1 id="name">Kosherbayev Abilseiit</h1>
+  <div class="lede">
+    <div>
+      <p>Third-year Robotics and Mechatronics student at KBTU. I build robots in ROS&nbsp;2, design parts in CAD and write the maths that says how a robot should move: kinematics, odometry and control.</p>
+      <div class="btns">
+        <a class="btn solid" href="#projects">See projects</a>
+        <a class="btn" href="https://github.com/Abil-K">GitHub</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="side-id">
+      <img class="portrait" src="assets/img/portrait.jpg" width="148" height="148" alt="Portrait of Kosherbayev Abilseiit">
+      <dl class="facts">
+        <dt>Study</dt><dd>BSc Robotics &amp; Mechatronics, KBTU SITE, 3rd year</dd>
+        <dt>Since</dt><dd>2024</dd>
+        <dt>Focus</dt><dd>ROS&nbsp;2, CAD, mathematical modelling</dd>
+        <dt>City</dt><dd>Almaty, Kazakhstan</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="world" id="world" aria-labelledby="try">
+  <div class="wrap">
+    <div class="fig">
+      <canvas id="sim" tabindex="0" aria-label="Top view: a differential-drive robot with a camera follows a person. Drag the person, or focus the map and use the arrow keys."></canvas>
+    </div>
+    <div class="teleop">
+      <h2 id="try">Drag the person. My robot follows.</h2>
+      <p>The robot sees you through a camera, finds you as a box like YOLOv8 does, and steers with the same controller as my ROS&nbsp;2 node <code>follow_human</code>.</p>
+      <div class="camview"><canvas id="cam" aria-label="Robot camera view with the person's bounding box"></canvas></div>
+      <dl class="kv">
+        <dt>Box area</dt><dd id="o-area">—</dd>
+        <dt>Error x</dt><dd id="o-err">—</dd>
+        <dt>v</dt><dd id="o-v">—</dd>
+        <dt>ω</dt><dd id="o-w">—</dd>
+        <dt>Left wheel</dt><dd id="o-wl">—</dd>
+        <dt>Right wheel</dt><dd id="o-wr">—</dd>
+      </dl>
+      <div class="log" id="o-log" aria-live="off">starting</div>
+      <div class="en">
+        <button class="wide" id="f-pause" aria-pressed="false" style="min-height:44px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer">Pause</button>
+        <button class="wide" id="f-reset" style="min-height:44px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer">Reset</button>
+      </div>
+      <p class="note">The robot keeps the box at 15% of the frame, which puts it about 2&nbsp;m from you (dashed circle). Wheel speeds come from the differential-drive equations with a 0.29&nbsp;m wheel base and 35&nbsp;mm wheels. Like the real node, the robot stops when you leave the green cone.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="projects" aria-labelledby="ph">
+  <h2 class="t" id="ph">Projects</h2>
+
+  <div class="building">
+    <div class="conv">
+      <div class="cfig"><canvas id="conv" role="img" aria-label="Top view of our conveyor: cubes ride a red link belt past a colour sensor; servo flap 1 pushes green cubes into the green box, servo flap 2 pushes blue cubes into the blue box, red cubes ride to the end box."></canvas></div>
+      <div class="side">
+        <h3>Raspberry Pi log</h3>
+        <ol class="console" id="conv-log" aria-live="off"></ol>
+        <div class="feed" aria-label="Put a cube on the belt">
+          <button data-cube="R"><i style="background:#d8382e"></i>Red</button>
+          <button data-cube="G"><i style="background:#2f9e4e"></i>Green</button>
+          <button data-cube="B"><i style="background:#2563d9"></i>Blue</button>
+        </div>
+        <button class="wide" id="conv-auto">Pause auto feed</button>
+      </div>
+    </div>
+    <div class="txt">
+      <div>
+        <p class="meta"><span class="status">In progress</span><span>2026</span><span>Team of three</span></p>
+        <h3><a href="projects/color-sorting-conveyor.html">Colour-sorting conveyor</a></h3>
+        <p>A conveyor that reads the colour of each cube and sends it to one of three boxes. The sensor sits before the flaps, so the Raspberry Pi keeps the colours in a queue and opens the right servo flap when each cube arrives.</p>
+        <p>We designed the frame and link belt in Fusion&nbsp;360 and 3D-printed them. The frame is assembled; motor, sensors and flaps are next. The animation shows how it will sort.</p>
+      </div>
+      <div>
+        <ul class="tags"><li>Fusion 360</li><li>3D printing</li><li>Raspberry Pi</li><li>DC gear motor</li><li>Servo motors</li><li>Colour sensor</li></ul>
+        <a class="btn" href="projects/color-sorting-conveyor.html">Read the project</a>
+      </div>
+    </div>
+  </div>
+
+  <article class="proj">
+    <a href="projects/human-following-robot.html"><img src="assets/img/follow-sim.jpg" width="1280" height="682" alt="RViz camera view with YOLOv8 boxes labelled person beside Gazebo, where a robot with a LiDAR stands among people"></a>
+    <div>
+      <p class="meta"><span>Spring 2026</span><span>Final project</span><span>ROS 2</span></p>
+      <h3><a href="projects/human-following-robot.html">Human-following robot with YOLOv8</a></h3>
+      <p>A differential-drive robot that finds a person with YOLOv8 and drives after them. Ten ROS&nbsp;2 packages: URDF and Gazebo simulation, an Arduino serial bridge with wheel encoders, odometry, joystick override and the follow controller.</p>
+      <ul class="tags"><li>ROS 2</li><li>YOLOv8</li><li>Gazebo</li><li>URDF / xacro</li><li>Odometry</li><li>Arduino</li><li>Raspberry Pi</li></ul>
+      <a class="btn" href="projects/human-following-robot.html">Read the project</a>
+    </div>
+  </article>
+
+  <article class="proj">
+    <a href="projects/arduino-labs.html"><img src="assets/img/lab10-photo.jpg" width="720" height="558" alt="Hand holding a micro servo wired to an Arduino Uno with two ultrasonic sensors on a breadboard"></a>
+    <div>
+      <p class="meta"><span>September 2026</span><span>Team of three</span><span>Arduino</span></p>
+      <h3><a href="projects/arduino-labs.html">Arduino lab series: ten experiments</a></h3>
+      <p>From a blinking LED to a servo that turns toward the closer of two ultrasonic sensors. Each experiment was simulated in Tinkercad first, then built on a real Arduino Uno.</p>
+      <ul class="tags"><li>Arduino Uno</li><li>C++</li><li>Tinkercad</li><li>HC-SR04</li><li>TMP36</li><li>Servo</li><li>PWM</li></ul>
+      <a class="btn" href="projects/arduino-labs.html">See all ten experiments</a>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="codecard" aria-hidden="true"><pre><code>CREATE OR REPLACE PROCEDURE
+  insert_or_update_user(...)
+
+def get_paginated_contacts(
+    limit, offset): ...
+
+# snake.py  racer.py  paint.py</code></pre></div>
+    <div>
+      <p class="meta"><span>Spring 2025</span><span>Individual</span><span>Python</span></p>
+      <h3><a href="https://github.com/Abil-K/PP2">Python programming labs (PP2)</a></h3>
+      <p>Eleven labs of the Programming Principles 2 course: functions, classes, generators, regular expressions and files; Snake, Racer and Paint games in pygame; and a phonebook on PostgreSQL with stored procedures, search and pagination.</p>
+      <ul class="tags"><li>Python</li><li>pygame</li><li>PostgreSQL</li><li>psycopg2</li><li>Regex</li></ul>
+      <a class="btn" href="https://github.com/Abil-K/PP2">Code on GitHub</a>
+    </div>
+  </article>
+</section>
+
+<section class="sec wrap" id="skills" aria-labelledby="sh">
+  <h2 class="t" id="sh">What I can do</h2>
+  <div class="skills">
+    <div class="skill"><h3>ROS 2</h3><p>Packages, custom messages, launch files, URDF/xacro, TF, twist_mux, joystick teleop, Gazebo simulation and RViz.</p></div>
+    <div class="skill"><h3>Mathematical modelling</h3><p>Differential-drive kinematics, odometry from wheel encoders, proportional control from camera measurements.</p></div>
+    <div class="skill"><h3>Computer vision</h3><p>YOLOv8 person detection in ROS&nbsp;2 with OpenCV and cv_bridge; bounding boxes turned into robot commands.</p></div>
+    <div class="skill"><h3>CAD and making</h3><p>Fusion&nbsp;360 models and 3D-printed parts for our conveyor; circuits in Tinkercad.</p></div>
+    <div class="skill"><h3>Embedded</h3><p>Arduino Uno over serial to ROS&nbsp;2, wheel encoders, Raspberry Pi on the robot; sensors, servos and PWM.</p></div>
+    <div class="skill"><h3>Programming</h3><p>Python (rclpy, pygame, psycopg2), C++ for Arduino, SQL on PostgreSQL. Linux and Git.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="path" aria-labelledby="eh">
+  <h2 class="t" id="eh">Education</h2>
+  <ol class="time">
+    <li><span class="when">2024</span>Started BSc in Robotics &amp; Mechatronics at Kazakh-British Technical University (KBTU), School of IT &amp; Engineering.<p>Almaty</p></li>
+    <li><span class="when">Spring 2025</span>Programming Principles 2: eleven Python labs, games and a PostgreSQL phonebook.<p><a href="https://github.com/Abil-K/PP2">Code on GitHub</a></p></li>
+    <li><span class="when">Spring 2026</span>Final project: a ROS&nbsp;2 robot that follows a person with YOLOv8.<p><a href="projects/human-following-robot.html">Project page</a></p></li>
+    <li><span class="when">September 2026</span>Ten Arduino experiments with Baltabay Zhan and Dinmukhammed Baizakov in Introduction to Robotics and Mechatronics.<p><a href="projects/arduino-labs.html">Project page</a></p></li>
+    <li><span class="when">Now</span>Third year. Building a colour-sorting conveyor with the same team.<p><a href="projects/color-sorting-conveyor.html">Project page</a></p></li>
+  </ol>
+</section>
+
+<section class="sec wrap" id="contact" aria-labelledby="ch">
+  <h2 class="t" id="ch">Contact</h2>
+  <dl class="contact">
+    <dt>Email</dt><dd><a href="mailto:abilkosha@gmail.com">abilkosha@gmail.com</a></dd>
+    <dt>Telegram</dt><dd><a href="https://t.me/Dzhigdzhigtvoitadzhik">@Dzhigdzhigtvoitadzhik</a></dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/Abil-K">github.com/Abil-K</a></dd>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Kosherbayev Abilseiit</span>
+    <span>Hand-written HTML, CSS and JavaScript. Updated December 2026.</span>
+  </div>
+</footer>
+<script src="assets/follow.js"></script>
+<script src="assets/conveyor.js"></script>
+</body>
+</html>
