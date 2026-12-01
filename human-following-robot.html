@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%230b7a75' stroke-width='4'%3E%3Cpath d='M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8'/%3E%3C/svg%3E">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="../index.html">
+    <a class="mark" href="index.html">
       <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="var(--z)" stroke-width="3.5"><path d="M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8"/><circle cx="16" cy="16" r="3.5" fill="var(--x)" stroke="none"/></svg>
       Kosherbayev Abilseiit
     </a>
@@ -27,17 +27,17 @@
 </header>
 <main>
 <div class="wrap">
-  <p class="crumb"><a href="../index.html#projects">All projects</a></p>
+  <p class="crumb"><a href="index.html#projects">All projects</a></p>
   <section class="phero">
     <p class="meta" style="color:var(--muted);margin-bottom:10px">Spring 2026, final project, ROS 2</p>
     <h1>Human-following robot with YOLOv8</h1>
     <p>A two-wheeled robot that looks for people with a camera, picks the closest one and drives after them, keeping about two metres away. I tested it in Gazebo among standing people, with the same nodes meant to run on the real robot: a Raspberry Pi with an Arduino for the motors and encoders.</p>
-    <div class="btns"><a class="btn solid" href="https://github.com/Abil-K/Robot_detect">Code on GitHub</a><a class="btn" href="../index.html#world">Try the controller</a></div>
+    <div class="btns"><a class="btn solid" href="https://github.com/Abil-K/Robot_detect">Code on GitHub</a><a class="btn" href="index.html#world">Try the controller</a></div>
   </section>
 </div>
 <div class="shot"><div class="wrap">
-  <video controls preload="metadata" poster="../assets/img/follow-sim.jpg" width="960" height="512">
-    <source src="../assets/media/follow-demo.mp4" type="video/mp4">
+  <video controls preload="metadata" poster="follow-sim.jpg" width="960" height="512">
+    <source src="follow-demo.mp4" type="video/mp4">
   </video>
   <p class="note" style="margin-top:8px">Simulation run: RViz shows the robot camera with YOLOv8 boxes, Gazebo shows the robot, its LiDAR and the people.</p>
 </div></div>
@@ -58,7 +58,7 @@
   <h2 class="t" id="mh">The maths</h2>
   <div class="prose">
     <h3>Following controller</h3>
-    <p>With the image 640 px wide, the error is <code>e = x_center − 320</code>. The turn rate is <code>ω = −0.3·e</code>, ignored inside ±20&nbsp;px so the robot does not wobble, and limited to ±0.6&nbsp;rad/s. The box area as a share of the frame, <code>A</code>, stands in for distance: <code>v = 0.3·(0.15 − A)·100</code>, zero when |0.15&nbsp;−&nbsp;A| is under 0.03, limited to ±0.3&nbsp;m/s. A person who fills 15% of the frame is at the target distance; the <a href="../index.html#world">model on my home page</a> runs exactly this.</p>
+    <p>With the image 640 px wide, the error is <code>e = x_center − 320</code>. The turn rate is <code>ω = −0.3·e</code>, ignored inside ±20&nbsp;px so the robot does not wobble, and limited to ±0.6&nbsp;rad/s. The box area as a share of the frame, <code>A</code>, stands in for distance: <code>v = 0.3·(0.15 − A)·100</code>, zero when |0.15&nbsp;−&nbsp;A| is under 0.03, limited to ±0.3&nbsp;m/s. A person who fills 15% of the frame is at the target distance; the <a href="index.html#world">model on my home page</a> runs exactly this.</p>
     <h3>Differential drive</h3>
     <p>For wheel base <code>b = 0.29 m</code> and wheel radius <code>r = 0.035 m</code>: <code>ω_L = (v − b·ω/2)/r</code> and <code>ω_R = (v + b·ω/2)/r</code>, in rad/s.</p>
     <h3>Odometry</h3>
@@ -89,7 +89,7 @@
 <footer>
   <div class="wrap">
     <span>&copy; 2026 Kosherbayev Abilseiit</span>
-    <a href="../index.html">Back to all projects</a>
+    <a href="index.html">Back to all projects</a>
   </div>
 </footer>
 
