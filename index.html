@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%230b7a75' stroke-width='4'%3E%3Cpath d='M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -40,7 +40,7 @@
       </div>
     </div>
     <div class="side-id">
-      <img class="portrait" src="assets/img/portrait.jpg" width="148" height="148" alt="Portrait of Kosherbayev Abilseiit">
+      <img class="portrait" src="portrait.jpg" width="148" height="148" alt="Portrait of Kosherbayev Abilseiit">
       <dl class="facts">
         <dt>Study</dt><dd>BSc Robotics &amp; Mechatronics, KBTU SITE, 3rd year</dd>
         <dt>Since</dt><dd>2024</dd>
@@ -98,36 +98,36 @@
     <div class="txt">
       <div>
         <p class="meta"><span class="status">In progress</span><span>2026</span><span>Team of three</span></p>
-        <h3><a href="projects/color-sorting-conveyor.html">Colour-sorting conveyor</a></h3>
+        <h3><a href="color-sorting-conveyor.html">Colour-sorting conveyor</a></h3>
         <p>A conveyor that reads the colour of each cube and sends it to one of three boxes. The sensor sits before the flaps, so the Raspberry Pi keeps the colours in a queue and opens the right servo flap when each cube arrives.</p>
         <p>We designed the frame and link belt in Fusion&nbsp;360 and 3D-printed them. The frame is assembled; motor, sensors and flaps are next. The animation shows how it will sort.</p>
       </div>
       <div>
         <ul class="tags"><li>Fusion 360</li><li>3D printing</li><li>Raspberry Pi</li><li>DC gear motor</li><li>Servo motors</li><li>Colour sensor</li></ul>
-        <a class="btn" href="projects/color-sorting-conveyor.html">Read the project</a>
+        <a class="btn" href="color-sorting-conveyor.html">Read the project</a>
       </div>
     </div>
   </div>
 
   <article class="proj">
-    <a href="projects/human-following-robot.html"><img src="assets/img/follow-sim.jpg" width="1280" height="682" alt="RViz camera view with YOLOv8 boxes labelled person beside Gazebo, where a robot with a LiDAR stands among people"></a>
+    <a href="human-following-robot.html"><img src="follow-sim.jpg" width="1280" height="682" alt="RViz camera view with YOLOv8 boxes labelled person beside Gazebo, where a robot with a LiDAR stands among people"></a>
     <div>
       <p class="meta"><span>Spring 2026</span><span>Final project</span><span>ROS 2</span></p>
-      <h3><a href="projects/human-following-robot.html">Human-following robot with YOLOv8</a></h3>
+      <h3><a href="human-following-robot.html">Human-following robot with YOLOv8</a></h3>
       <p>A differential-drive robot that finds a person with YOLOv8 and drives after them. Ten ROS&nbsp;2 packages: URDF and Gazebo simulation, an Arduino serial bridge with wheel encoders, odometry, joystick override and the follow controller.</p>
       <ul class="tags"><li>ROS 2</li><li>YOLOv8</li><li>Gazebo</li><li>URDF / xacro</li><li>Odometry</li><li>Arduino</li><li>Raspberry Pi</li></ul>
-      <a class="btn" href="projects/human-following-robot.html">Read the project</a>
+      <a class="btn" href="human-following-robot.html">Read the project</a>
     </div>
   </article>
 
   <article class="proj">
-    <a href="projects/arduino-labs.html"><img src="assets/img/lab10-photo.jpg" width="720" height="558" alt="Hand holding a micro servo wired to an Arduino Uno with two ultrasonic sensors on a breadboard"></a>
+    <a href="arduino-labs.html"><img src="lab10-photo.jpg" width="720" height="558" alt="Hand holding a micro servo wired to an Arduino Uno with two ultrasonic sensors on a breadboard"></a>
     <div>
       <p class="meta"><span>September 2026</span><span>Team of three</span><span>Arduino</span></p>
-      <h3><a href="projects/arduino-labs.html">Arduino lab series: ten experiments</a></h3>
+      <h3><a href="arduino-labs.html">Arduino lab series: ten experiments</a></h3>
       <p>From a blinking LED to a servo that turns toward the closer of two ultrasonic sensors. Each experiment was simulated in Tinkercad first, then built on a real Arduino Uno.</p>
       <ul class="tags"><li>Arduino Uno</li><li>C++</li><li>Tinkercad</li><li>HC-SR04</li><li>TMP36</li><li>Servo</li><li>PWM</li></ul>
-      <a class="btn" href="projects/arduino-labs.html">See all ten experiments</a>
+      <a class="btn" href="arduino-labs.html">See all ten experiments</a>
     </div>
   </article>
 
@@ -166,9 +166,9 @@ def get_paginated_contacts(
   <ol class="time">
     <li><span class="when">2024</span>Started BSc in Robotics &amp; Mechatronics at Kazakh-British Technical University (KBTU), School of IT &amp; Engineering.<p>Almaty</p></li>
     <li><span class="when">Spring 2025</span>Programming Principles 2: eleven Python labs, games and a PostgreSQL phonebook.<p><a href="https://github.com/Abil-K/PP2">Code on GitHub</a></p></li>
-    <li><span class="when">Spring 2026</span>Final project: a ROS&nbsp;2 robot that follows a person with YOLOv8.<p><a href="projects/human-following-robot.html">Project page</a></p></li>
-    <li><span class="when">September 2026</span>Ten Arduino experiments with Baltabay Zhan and Dinmukhammed Baizakov in Introduction to Robotics and Mechatronics.<p><a href="projects/arduino-labs.html">Project page</a></p></li>
-    <li><span class="when">Now</span>Third year. Building a colour-sorting conveyor with the same team.<p><a href="projects/color-sorting-conveyor.html">Project page</a></p></li>
+    <li><span class="when">Spring 2026</span>Final project: a ROS&nbsp;2 robot that follows a person with YOLOv8.<p><a href="human-following-robot.html">Project page</a></p></li>
+    <li><span class="when">September 2026</span>Ten Arduino experiments with Baltabay Zhan and Dinmukhammed Baizakov in Introduction to Robotics and Mechatronics.<p><a href="arduino-labs.html">Project page</a></p></li>
+    <li><span class="when">Now</span>Third year. Building a colour-sorting conveyor with the same team.<p><a href="color-sorting-conveyor.html">Project page</a></p></li>
   </ol>
 </section>
 
@@ -188,7 +188,7 @@ def get_paginated_contacts(
     <span>Hand-written HTML, CSS and JavaScript. Updated December 2026.</span>
   </div>
 </footer>
-<script src="assets/follow.js"></script>
-<script src="assets/conveyor.js"></script>
+<script src="follow.js"></script>
+<script src="conveyor.js"></script>
 </body>
 </html>
